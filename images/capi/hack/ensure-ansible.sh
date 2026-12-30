@@ -48,8 +48,12 @@ fi
 
 echo ${ansible_version[*]}
 
-ansible-galaxy collection install \
-  'community.general:<=12.0.0' \
-  'ansible.posix' \
-  'ansible.windows:>=1.7.0' \
-  community.windows
+# Pinned Git commit SHAs (bypassing Ansible Galaxy)
+COLLECTIONS=(
+  # community.general 12.0.0
+  'git+https://github.com/ansible-collections/community.general.git,6653e84e2e92d0c4f038cc572d1b6de8e74a0c8d'
+  # ansible.posix 2.2.2
+  'git+https://github.com/ansible-collections/ansible.posix.git,e98d9a0756458be1ac710988498000973889075c'
+)
+
+ansible-galaxy collection install --no-deps "${COLLECTIONS[@]}"
